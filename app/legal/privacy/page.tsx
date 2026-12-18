@@ -7,7 +7,7 @@ export default function PrivacyPage() {
     <main className="min-h-screen bg-mesh text-white">
       <div className="max-w-2xl mx-auto px-6 py-14">
         <h1 className="text-2xl mb-2">プライバシーポリシー</h1>
-        <p className="text-xs text-white/55 mb-10">最終更新日：2026年8月24日</p>
+        <p className="text-xs text-white/55 mb-10">最終更新日：2026年12月19日</p>
 
         <div className="space-y-8 text-sm leading-relaxed text-white/75 font-serif-jp">
           <section>
@@ -18,6 +18,7 @@ export default function PrivacyPage() {
               <li>プロフィール情報：ニックネーム、生年月日、出生時刻、出生地、性別（任意）</li>
               <li>相談内容：チャットでの会話、悩みとして入力されたテキスト</li>
               <li>利用記録：鑑定結果、利用日時等のログ</li>
+              <li>利用状況：ページの表示、診断・暦づくりの完了、ボタンの利用などの回数（登録なしで使えるページを含みます）。生年月日などの入力内容や、診断・暦の結果は含みません</li>
             </ul>
           </section>
 
@@ -38,6 +39,7 @@ export default function PrivacyPage() {
               <li>Anthropic：鑑定文・会話の生成のため、プロフィール・相談内容をAPIに送信します。Anthropic APIの入力・出力は、明示的に同意した場合等を除き、初期設定ではモデル学習に使用されません。標準では入力・出力が同社側で最大30日間保持される場合があります</li>
               <li>Vercel（米国）／Supabase（データはアジア太平洋リージョン）：ホスティングおよびデータベースとして利用します</li>
               <li>KOMOJU（株式会社DEGICA）：有料プランのカード決済・継続課金の処理に利用します。当サービスはカード番号を取得・保存しません</li>
+              <li>Google（Google アナリティクス）：サイトの利用状況を把握するため、Cookie等を用いて、閲覧したページ、端末やブラウザの種類等の情報が Google に送信されます。Google によるデータの取り扱いは同社のポリシーに従います。ブラウザの設定や Google が提供する無効化ツールで、送信を止めることができます</li>
             </ul>
           </section>
 
