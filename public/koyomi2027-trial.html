@@ -19,6 +19,8 @@
   --body: 'BIZ UDPGothic', 'Hiragino Sans', 'Yu Gothic', 'Meiryo', sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
+/* iPhone が細かい文字を勝手に大きくすると紙面が崩れるので止める */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 body { font-family: var(--body); color: var(--ink); background: #e9ebf1; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .k-star { --c: var(--star); } .k-dbl { --c: var(--dbl); } .k-circle { --c: var(--circle); } .k-tri { --c: var(--tri); } .k-down { --c: var(--down); }
 
