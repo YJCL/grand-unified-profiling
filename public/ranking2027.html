@@ -78,19 +78,18 @@ const sum=function(n){return String(n).split('').reduce(function(a,b){return a+ 
 function sign(m,d){const v=m*100+d;for(let s=0;s<12;s++){const a=D.SS[s][0]*100+D.SS[s][1],b=D.SS[(s+1)%12][0]*100+D.SS[(s+1)%12][1];if(a<b?(v>=a&&v<b):(v>=a||v<b))return s}return 0}
 function star(y,m,d){const sy=(m<2||(m===2&&d<4))?y-1:y;const r=(11-(sy%9))%9;return r===0?9:r}
 const rk=function(a,k){return a.find(function(x){return x[0]===k})[1]};
-let txt='';
+let txt='',tags='';const u=function(s){return 'https://orba.life/ranking2027.html?utm_source='+s+'&utm_medium=social'};let body=function(){return ''};
 $('go').onclick=function(){const y=+$('y').value,m=+$('m').value,d=+$('d').value;
 const t=[sign(m,d),(((y-4)%12)+12)%12,star(y,m,d),red(sum(m)+sum(d)+11)];
 const r=[rk(D.z,t[0]),rk(D.e,t[1]),rk(D.n,t[2]),rk(D.p,t[3])],c=D.c[t.join(',')];
 $('tr').textContent=c+'位';$('tof').textContent=D.N+'通りの組み合わせの中で';
 $('four').innerHTML=['<div>12星座（'+D.SG[t[0]]+'）<b>'+r[0]+'位 / 12</b></div>','<div>干支（'+D.BR[t[1]]+'）<b>'+r[1]+'位 / 12</b></div>','<div>九星（'+D.ST[t[2]]+'）<b>'+r[2]+'位 / 9</b></div>','<div>数秘（イヤー'+t[3]+'）<b>'+r[3]+'位 / 9</b></div>'].join('');
-txt='2027年の運勢ランキング、わたしは'+D.N+'通り中'+c+'位でした（星座'+r[0]+'位・干支'+r[1]+'位・九星'+r[2]+'位・数秘'+r[3]+'位）\n#2027年運勢ランキング #運勢暦';
-const u=function(s){return 'https://orba.life/ranking2027.html?utm_source='+s+'&utm_medium=social'};
-$('sx').href='https://x.com/intent/post?text='+encodeURIComponent(txt)+'&url='+encodeURIComponent(u('x'));
-$('sl').href='https://line.me/R/share?text='+encodeURIComponent(txt+'\n'+u('line'));
+txt='2027年の運勢ランキング、'+D.N+'通り中'+c+'位でした！';tags='#わたしの2027年 #運勢ランキング #占い';body=function(s){return txt+'\n'+u(s)+'\n'+tags};
+$('sx').href='https://x.com/intent/post?text='+encodeURIComponent(body('x'));
+$('sl').href='https://line.me/R/share?text='+encodeURIComponent(body('line'));
 $('res').hidden=false;$('res').scrollIntoView({behavior:'smooth',block:'start'});track('diagnosis_complete')};
 $('sx').onclick=function(){track('share_click',{method:'x',placement:'result'})};$('sl').onclick=function(){track('share_click',{method:'line',placement:'result'})};
-$('sc').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(txt+'\nhttps://orba.life/ranking2027.html').then(function(){$('sc').textContent='コピーしました'});track('share_click',{method:'copy',placement:'result'})};
+$('sc').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(txt+'\nhttps://orba.life/ranking2027.html\n'+tags).then(function(){$('sc').textContent='コピーしました'});track('share_click',{method:'copy',placement:'result'})};
 $('cta').onclick=function(){track('article_cta_click',{placement:'result'})};
 </script>
 </body></html>
