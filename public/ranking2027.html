@@ -89,7 +89,7 @@ const sum=function(n){return String(n).split('').reduce(function(a,b){return a+ 
 function sign(m,d){const v=m*100+d;for(let s=0;s<12;s++){const a=D.SS[s][0]*100+D.SS[s][1],b=D.SS[(s+1)%12][0]*100+D.SS[(s+1)%12][1];if(a<b?(v>=a&&v<b):(v>=a||v<b))return s}return 0}
 function star(y,m,d){const sy=(m<2||(m===2&&d<4))?y-1:y;const r=(11-(sy%9))%9;return r===0?9:r}
 const rk=function(a,k){return a.find(function(x){return x[0]===k})[1]};
-let z=[];let txt='',tags='';let c=0;const ru=function(){return 'https://orba.life/ranking2027/'+c};const u=function(s){return ru()+'?utm_source='+s+'&utm_medium=social'};let body=function(){return ''};
+let z=[];let txt='',tags='';let c=0;const ru=function(){return 'https://orba.life/ranking2027/'+c+'-'+z[0]};const u=function(s){return ru()+'?utm_source='+s+'&utm_medium=social'};let body=function(){return ''};
 $('go').onclick=function(){const y=+$('y').value,m=+$('m').value,d=+$('d').value;
 const t=[sign(m,d),(((y-4)%12)+12)%12,star(y,m,d),red(sum(m)+sum(d)+11)];
 const r=[rk(D.z,t[0]),rk(D.e,t[1]),rk(D.n,t[2]),rk(D.p,t[3])];c=D.c[t.join(',')];
@@ -109,7 +109,7 @@ $('sc').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(tx
 async function draw(){const F="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif",core=Z.core[z[0]][0],use=Z.year[z[0]][1];
 try{await document.fonts.load("700 40px 'Zen Maru Gothic'",core+use+'2027年運勢ランキング通り中位ズバッと言うとだからはあなたも無料わたしの#0123456789')}catch(e){}
 const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
-const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1c2a68');g.addColorStop(1,'#0d1335');x.fillStyle=g;x.fillRect(0,0,W,H);x.textAlign='center';
+x.fillStyle='#ffd34d';x.fillRect(0,0,W,H);x.textAlign='center';
 const T=function(s,yy,px,col){x.fillStyle=col;do{x.font='700 '+px+'px '+F;px-=2}while(x.measureText(s).width>W-120&&px>20);x.fillText(s,W/2,yy)};
 const wrap=function(s,px,mw,mx){x.font='700 '+px+'px '+F;const seg=[];if(window.Intl&&Intl.Segmenter){for(const w of new Intl.Segmenter('ja',{granularity:'word'}).segment(s))seg.push(w.segment)}else seg.push.apply(seg,s.split(''));
 let best=null;const fit=function(a){return a.every(function(l){return x.measureText(l).width<=mw})};if(fit([s]))return[s];
@@ -118,12 +118,12 @@ for(let i=0;i<cut.length;i++){const L=[[s.slice(0,cut[i][0]),s.slice(cut[i][0])]
 L.forEach(function(v){if(!fit(v))return;const ws=v.map(function(l){return x.measureText(l).width});const sc=(v.length-2)*400+Math.max.apply(0,ws)-Math.min.apply(0,ws)+(cut[i][1]?150:0);if(!best||sc<best[0])best=[sc,v]})}
 return best&&best[1]};
 const block=function(s,cy,px,col,mw){let L,q=px;while(!(L=wrap(s,q,mw,2))&&q>66)q-=2;if(L)px=q;else while(!(L=wrap(s,px,mw,3))&&px>30)px-=4;L=L||[s];x.fillStyle=col;x.font='700 '+px+'px '+F;const lh=px*1.4;L.forEach(function(l,i){x.fillText(l,W/2,cy-(L.length-1)*lh/2+i*lh+px*.36)})};
-T('2027年 運勢ランキング',110,44,'#e8c46a');T(D.N+'通り中',200,46,'#fff');
-x.fillStyle='#ffe08f';x.font='700 190px '+F;const n=String(c),nw=x.measureText(n).width;x.font='700 80px '+F;const kw=x.measureText('位').width;x.textAlign='left';const sx=(W-nw-kw-14)/2;x.font='700 190px '+F;x.fillText(n,sx,385);x.fillStyle='#fff';x.font='700 80px '+F;x.fillText('位',sx+nw+14,385);x.textAlign='center';
+T('2027年 運勢ランキング',115,56,'#1c2a68');T(D.N+'通り中',200,50,'#1c2a68');
+x.fillStyle='#1c2a68';x.font='700 190px '+F;const n=String(c),nw=x.measureText(n).width;x.font='700 80px '+F;const kw=x.measureText('位').width;x.textAlign='left';const sx=(W-nw-kw-14)/2;x.font='700 190px '+F;x.fillText(n,sx,385);x.font='700 80px '+F;x.fillText('位',sx+nw+14,385);x.textAlign='center';
 x.fillStyle='#fff';x.beginPath();const X=60,Y=450,w=W-120,h=520,r=36;x.moveTo(X+r,Y);x.arcTo(X+w,Y,X+w,Y+h,r);x.arcTo(X+w,Y+h,X,Y+h,r);x.arcTo(X,Y+h,X,Y,r);x.arcTo(X,Y,X+w,Y,r);x.fill();
-T('ズバッと言うと',535,42,'#a87400');block(core,745,84,'#1c2a68',w-110);
-T('だから2027年は',1060,38,'#e8c46a');block(use,1130,54,'#fff',W-120);
-T('#わたしの2027年　無料 orba.life/ranking2027.html',1290,34,'rgba(255,255,255,.8)');return cv}
+T('ズバッと言うと',535,42,'#a35c00');block(core,745,84,'#1c2a68',w-110);
+T('だから2027年は',1062,42,'#a35c00');block(use,1135,64,'#1c2a68',W-120);
+T('#わたしの2027年　無料 orba.life/ranking2027.html',1290,34,'#1c2a68');return cv}
 $('mk').onclick=async function(){$('mk').disabled=true;const cv=await draw();const b=await new Promise(function(r){cv.toBlob(r,'image/png')});const url=window.URL.createObjectURL(b);$('simgi').src=url;$('simgd').href=url;$('simg').hidden=false;$('mk').hidden=true;$('mk').disabled=false;
 const f=new File([b],'my2027.png',{type:'image/png'});const ok=navigator.canShare&&navigator.canShare({files:[f]});$('simgs').hidden=!ok;$('simgs').onclick=function(){navigator.share({files:[f],text:body('image')}).catch(function(){});track('share_click',{method:'image',placement:'result'})}};
 $('simgd').onclick=function(){track('result_save',{method:'image',placement:'result'})};
