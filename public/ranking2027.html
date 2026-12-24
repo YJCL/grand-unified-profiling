@@ -26,6 +26,7 @@ button,.btn{font:inherit;font-size:16px;border:0;border-radius:10px;padding:12px
 .total .of{font-size:14px}.four{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
 .four div{background:#f1f3fa;border-radius:10px;padding:8px 10px;font-size:13px}.four b{display:block;font-size:18px;color:#1c2a68}
 .share{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:10px 0}.share a,.share button{display:block;text-align:center;text-decoration:none;font-size:14px;padding:10px 6px;border-radius:10px;border:1px solid #1c2a68;color:#1c2a68;background:#fff}
+.quick{display:grid;grid-template-columns:3fr 2fr;gap:8px;margin:10px 0 6px}.quick a{text-align:center;text-decoration:none;font-size:15px;font-weight:700;padding:13px 6px;border-radius:10px;border:1px solid #1c2a68;color:#1c2a68;background:#fff}.quick .qx{background:#111;border-color:#111;color:#fff}
 .cta{display:block;text-align:center;text-decoration:none;background:#e8a72a;color:#1a1a1a;font-weight:700;border-radius:12px;padding:14px;margin-top:8px}
 .cta small{display:block;font-weight:400;font-size:12px}
 nav.tabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:4px}nav.tabs a{flex:0 0 auto;text-decoration:none;color:#1c2a68;background:#fff;border:1px solid #c9cde0;border-radius:99px;padding:6px 12px;font-size:14px}
@@ -51,6 +52,8 @@ footer{text-align:center;font-size:12px;color:#6a7090;padding:24px 0 40px}footer
 <button class="go" id="go">2027年の順位を見る</button>
 <div id="res" hidden>
 <div class="total"><div>4つを合わせた総合順位</div><div class="big" id="tr"></div><div class="of" id="tof"></div></div>
+<div class="quick"><a class="qx" id="tx" target="_blank" rel="noopener">Xでポストする</a><a id="tl" target="_blank" rel="noopener">LINEで送る</a></div>
+<p class="note" style="margin:0;text-align:center;font-size:12px">文は入力済みです。生年月日は入りません</p>
 <div class="four" id="four"></div>
 <div class="zb" id="zb"></div>
 <button class="imgbtn" id="mk">順位と「ズバッと一言」を画像にする</button>
@@ -81,7 +84,7 @@ const Z={"core":[["折れないんじゃなくて、曲がれないだけ。","�
 const PATH='/ranking2027';
 function track(n,p){if(!/^https?:$/.test(location.protocol))return;try{fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({name:n,props:Object.assign({pagePath:PATH},p||{})})}).catch(function(){})}catch(e){}}
 const $=function(i){return document.getElementById(i)};
-const q=new URLSearchParams(location.search),us=q.get('utm_source'),um=q.get('utm_medium');const vp={};if(us)vp.utmSource=us;if(um)vp.utmMedium=um;track('diagnosis_view',vp);
+const q=new URLSearchParams(location.search),sh={x:1,line:1,image:1}[q.get('s')]?q.get('s'):'',us=q.get('utm_source')||sh,um=q.get('utm_medium')||(sh?'social':'');const vp={};if(us)vp.utmSource=us;if(um)vp.utmMedium=um;track('diagnosis_view',vp);
 for(let y=2026;y>=1930;y--)$('y').add(new Option(y+'年',y));$('y').value=1990;for(let m=1;m<=12;m++)$('m').add(new Option(m+'月',m));
 function days(){const v=+$('d').value||1,n=new Date(+$('y').value,+$('m').value,0).getDate();$('d').innerHTML='';for(let d=1;d<=n;d++)$('d').add(new Option(d+'日',d));$('d').value=Math.min(v,n)}
 $('y').onchange=days;$('m').onchange=days;days();
@@ -89,7 +92,7 @@ const sum=function(n){return String(n).split('').reduce(function(a,b){return a+ 
 function sign(m,d){const v=m*100+d;for(let s=0;s<12;s++){const a=D.SS[s][0]*100+D.SS[s][1],b=D.SS[(s+1)%12][0]*100+D.SS[(s+1)%12][1];if(a<b?(v>=a&&v<b):(v>=a||v<b))return s}return 0}
 function star(y,m,d){const sy=(m<2||(m===2&&d<4))?y-1:y;const r=(11-(sy%9))%9;return r===0?9:r}
 const rk=function(a,k){return a.find(function(x){return x[0]===k})[1]};
-let z=[];let txt='',tags='';let c=0;const ru=function(){return 'https://orba.life/ranking2027/'+c+'-'+z[0]};const u=function(s){return ru()+'?utm_source='+s+'&utm_medium=social'};let body=function(){return ''};
+let z=[];let txt='';let c=0;const ru=function(){return 'https://orba.life/ranking2027/'+c+'-'+z[0]};const u=function(s){return ru()+'?s='+s};let body=function(){return ''};
 $('go').onclick=function(){const y=+$('y').value,m=+$('m').value,d=+$('d').value;
 const t=[sign(m,d),(((y-4)%12)+12)%12,star(y,m,d),red(sum(m)+sum(d)+11)];
 const r=[rk(D.z,t[0]),rk(D.e,t[1]),rk(D.n,t[2]),rk(D.p,t[3])];c=D.c[t.join(',')];
@@ -99,12 +102,12 @@ const p60=(((Math.floor(Date.UTC(y,m-1,d)/864e5)+17)%60)+60)%60;z=[p60%10,p60%12
 const it=function(l,a){return '<div class="it"><p class="lab">'+l+'</p><h4>'+a[0]+'</h4><p>'+a[1]+'</p></div>'};
 $('zb').innerHTML='<div class="core"><p class="lab">ズバッと言うと、あなたは</p><h3>'+Z.core[z[0]][0]+'</h3><p>'+Z.core[z[0]][1]+'</p></div>'+it('近い人の前では',Z.near[z[1]])+it('人付き合いでは',Z.people[z[2]])+it('仕事とお金では',Z.work[z[3]])+'<div class="use"><p class="lab">だから2027年は</p><h4>'+Z.year[z[0]][1]+'</h4><p>'+Z.year[z[0]][2]+'</p></div>';
 $('simg').hidden=true;$('mk').hidden=false;
-txt='2027年の運勢ランキング、'+D.N+'通り中'+c+'位でした！'+'\nズバッと言うと「'+Z.core[z[0]][0].replace(/。$/,'')+'」';tags='#わたしの2027年 #運勢ランキング #占い';body=function(s){return txt+'\n'+u(s)+'\n'+tags};
+txt='2027年の運勢、'+D.N+'通り中'+c+'位でした！\n#わたしの2027年';body=function(s){return txt+'\n'+u(s)};
 $('sx').href='https://x.com/intent/post?text='+encodeURIComponent(body('x'));
-$('sl').href='https://line.me/R/share?text='+encodeURIComponent(body('line'));
+$('sl').href='https://line.me/R/share?text='+encodeURIComponent(body('line'));$('tx').href=$('sx').href;$('tl').href=$('sl').href;
 $('res').hidden=false;$('res').scrollIntoView({behavior:'smooth',block:'start'});track('diagnosis_complete')};
-$('sx').onclick=function(){track('share_click',{method:'x',placement:'result'})};$('sl').onclick=function(){track('share_click',{method:'line',placement:'result'})};
-$('sc').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(txt+'\n'+ru()+'\n'+tags).then(function(){$('sc').textContent='コピーしました'});track('share_click',{method:'copy',placement:'result'})};
+$('tx').onclick=$('sx').onclick=function(){track('share_click',{method:'x',placement:'result'})};$('tl').onclick=$('sl').onclick=function(){track('share_click',{method:'line',placement:'result'})};
+$('sc').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(txt+'\n'+ru()).then(function(){$('sc').textContent='コピーしました'});track('share_click',{method:'copy',placement:'result'})};
 
 async function draw(){const F="'Zen Maru Gothic','Hiragino Maru Gothic ProN','Yu Gothic',sans-serif",core=Z.core[z[0]][0],use=Z.year[z[0]][1];
 try{await document.fonts.load("700 40px 'Zen Maru Gothic'",core+use+'2027年運勢ランキング通り中位ズバッと言うとだからはあなたも無料わたしの#0123456789')}catch(e){}
