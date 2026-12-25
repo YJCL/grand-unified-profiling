@@ -264,6 +264,12 @@ test('analytics drops reset tokens, contact details, diagnosis answers and free 
   const result = minimizeAnalyticsProps({ pagePath: '/reset?token=fictional-secret', firstReferrer: 'https://example.invalid/?email=fixture@example.invalid', answer: 'fictional-private-answer', utmCampaign: 'fixture@example.invalid', source: 'settings', questions: 3 });
   assert.deepEqual(JSON.parse(JSON.stringify(result)), { pagePath: '/reset', source: 'settings', questions: 3 });
 });
+test('analytics counts clicks to the paid reading by a fixed word and never keeps the rank or URL', () => {
+  const { minimizeAnalyticsProps } = load('lib/analytics-privacy.ts', {});
+  const result = minimizeAnalyticsProps({ pagePath: '/ranking2027', placement: 'coconala', rank: 1298, url: 'https://example.invalid/' });
+  assert.deepEqual(JSON.parse(JSON.stringify(result)), { pagePath: '/ranking2027', placement: 'coconala' });
+  assert.deepEqual(JSON.parse(JSON.stringify(minimizeAnalyticsProps({ placement: 'fictional-place' }))), {});
+});
 
 test('profile calculation failure never returns or logs private inputs or provider exceptions', async () => {
   const emitted = [];
