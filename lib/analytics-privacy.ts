@@ -3,7 +3,7 @@ const ENUM_FIELDS: Record<string, readonly string[]> = {
   source: ['chat_limit', 'daily_reading', 'iching', 'settings', 'full_profile', 'post_reading', 'profile_handoff', 'direct_registration', 'strengths', 'landing', 'calendar', 'mypage'],
   provider: ['komoju'], plan: ['orba_plus'], diagnosis: ['strengths'],
   method: ['copy', 'x', 'line', 'image'], characterType: ['fairy', 'burn', 'shaman', 'sage', 'cool', 'friend'],
-  placement: ['header', 'hero', 'footer', 'pricing', 'plus', 'intro', 'result'],
+  placement: ['header', 'hero', 'footer', 'pricing', 'plus', 'intro', 'result', 'coconala'],
   utmSource: ['google', 'bing', 'x', 'twitter', 'instagram', 'line', 'youtube', 'note', 'coconala'],
   utmMedium: ['organic', 'social', 'cpc', 'referral', 'email'],
 };

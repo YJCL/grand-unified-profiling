@@ -29,6 +29,9 @@ button,.btn{font:inherit;font-size:16px;border:0;border-radius:10px;padding:12px
 .quick{display:grid;grid-template-columns:1fr auto;gap:8px;margin:10px 0 6px}.quick a{text-align:center;text-decoration:none;font-size:15px;font-weight:700;white-space:nowrap;padding:13px 16px;border-radius:10px;border:1px solid #1c2a68;color:#1c2a68;background:#fff}.quick .qx{background:#111;border-color:#111;color:#fff}
 .cta{display:block;text-align:center;text-decoration:none;background:#e8a72a;color:#1a1a1a;font-weight:700;border-radius:12px;padding:14px;margin-top:8px}
 .cta small{display:block;font-weight:400;font-size:12px}
+.why{display:block;text-decoration:none;color:#1c2a68;background:#fff;border:2px solid #1c2a68;border-radius:12px;padding:13px 38px 13px 16px;margin:0 0 14px;position:relative}
+.why b{display:block;font-size:16px;line-height:1.5;word-break:auto-phrase;text-wrap:balance}.why small{display:block;font-size:12px;line-height:1.6;color:#5a607a;margin-top:3px;word-break:auto-phrase}
+.why::after{content:"";position:absolute;right:17px;top:50%;width:9px;height:9px;border-top:2px solid #1c2a68;border-right:2px solid #1c2a68;transform:translateY(-50%) rotate(45deg)}
 nav.tabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:4px}nav.tabs a{flex:0 0 auto;text-decoration:none;color:#1c2a68;background:#fff;border:1px solid #c9cde0;border-radius:99px;padding:6px 12px;font-size:14px}
 section{margin:28px 0}section>h2{font-family:'Zen Maru Gothic';font-size:22px;color:#1c2a68;margin:0 0 4px}section>.how{font-size:13px;color:#5a607a;margin:0 0 12px}
 ol.rank{list-style:none;margin:0;padding:0}ol.rank li{display:flex;gap:12px;background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px;border-left:6px solid #c9cde0}
@@ -55,6 +58,7 @@ footer{text-align:center;font-size:12px;color:#6a7090;padding:24px 0 40px}footer
 <div class="quick"><a class="qx" id="tx" target="_blank" rel="noopener">Xでポストする</a><a id="tl" target="_blank" rel="noopener">LINEで送る</a></div>
 <p class="note" style="margin:0;text-align:center;font-size:12px">文は入力済みです。生年月日は入りません</p>
 <div class="four" id="four"></div>
+<a class="why" id="why" href="https://coconala.com/services/4530474" target="_blank" rel="noopener"><b><span id="whyr"></span>の理由と、2027年の動き方を読む</b><small>PDF6ページ・3,000円。仕事・恋愛・お金から1つを深掘り（ココナラのページが開きます）</small></a>
 <div class="zb" id="zb"></div>
 <button class="imgbtn" id="mk">順位と「ズバッと一言」を画像にする</button>
 <div id="simg" hidden><img id="simgi" alt="共有用の画像"><button id="simgs" hidden>画像をシェアする</button><a id="simgd" download="my2027.png">画像を保存する</a></div>
@@ -96,7 +100,7 @@ let z=[];let txt='';let c=0;const ru=function(){return 'https://orba.life/rankin
 $('go').onclick=function(){const y=+$('y').value,m=+$('m').value,d=+$('d').value;
 const t=[sign(m,d),(((y-4)%12)+12)%12,star(y,m,d),red(sum(m)+sum(d)+11)];
 const r=[rk(D.z,t[0]),rk(D.e,t[1]),rk(D.n,t[2]),rk(D.p,t[3])];c=D.c[t.join(',')];
-$('tr').textContent=c+'位';$('tof').textContent=D.N+'通りの組み合わせの中で';
+$('tr').textContent=$('whyr').textContent=c+'位';$('tof').textContent=D.N+'通りの組み合わせの中で';
 $('four').innerHTML=['<div>12星座（'+D.SG[t[0]]+'）<b>'+r[0]+'位 / 12</b></div>','<div>干支（'+D.BR[t[1]]+'）<b>'+r[1]+'位 / 12</b></div>','<div>九星（'+D.ST[t[2]]+'）<b>'+r[2]+'位 / 9</b></div>','<div>数秘（イヤー'+t[3]+'）<b>'+r[3]+'位 / 9</b></div>'].join('');
 const p60=(((Math.floor(Date.UTC(y,m-1,d)/864e5)+17)%60)+60)%60;z=[p60%10,p60%12,t[0],t[2]-1];
 const it=function(l,a){return '<div class="it"><p class="lab">'+l+'</p><h4>'+a[0]+'</h4><p>'+a[1]+'</p></div>'};
@@ -130,6 +134,6 @@ T('#わたしの2027年　無料 orba.life/ranking2027.html',1290,34,'#1c2a68');
 $('mk').onclick=async function(){$('mk').disabled=true;const cv=await draw();const b=await new Promise(function(r){cv.toBlob(r,'image/png')});const url=window.URL.createObjectURL(b);$('simgi').src=url;$('simgd').href=url;$('simg').hidden=false;$('mk').hidden=true;$('mk').disabled=false;
 const f=new File([b],'my2027.png',{type:'image/png'});const ok=navigator.canShare&&navigator.canShare({files:[f]});$('simgs').hidden=!ok;$('simgs').onclick=function(){navigator.share({files:[f],text:body('image')}).catch(function(){});track('share_click',{method:'image',placement:'result'})}};
 $('simgd').onclick=function(){track('result_save',{method:'image',placement:'result'})};
-$('cta').onclick=function(){track('article_cta_click',{placement:'result'})};
+$('cta').onclick=function(){track('article_cta_click',{placement:'result'})};$('why').onclick=function(){track('article_cta_click',{placement:'coconala'})};
 </script>
 </body></html>
