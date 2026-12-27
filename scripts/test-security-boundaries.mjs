@@ -277,6 +277,18 @@ test('analytics counts side-by-side rankings without who was added, how many, or
   assert.deepEqual(JSON.parse(JSON.stringify(result)), { pagePath: '/ranking2027', placement: 'pair' });
 });
 
+test('analytics counts couple rankings without birth dates, the relationship, the rank, the type or the pass phrase', () => {
+  const { minimizeAnalyticsProps } = load('lib/analytics-privacy.ts', {});
+  const result = minimizeAnalyticsProps({ pagePath: '/aisho2027', placement: 'plus', birthDate: '1998-11-03', partnerBirthDate: '2001-04-05', relation: '恋人', rank: 1344, type: 16, phrase: 'fictional-pass-phrase' });
+  assert.deepEqual(JSON.parse(JSON.stringify(result)), { pagePath: '/aisho2027', placement: 'plus' });
+});
+
+test('couple ranking share URLs accept only a rank within 10000 and one of the 16 types', () => {
+  const { parseShare } = load('app/aisho2027/[rank]/rank.ts', {});
+  assert.deepEqual(JSON.parse(JSON.stringify(parseShare('1344-16'))), { rank: 1344, type: 16, slug: '1344-16' });
+  for (const bad of ['0-1', '10001-1', '1-0', '1-17', '01-1', '1', '1-1-1', '1998-11-03', '1344-16x', '-1-1', '']) assert.equal(parseShare(bad), null, bad);
+});
+
 test('profile calculation failure never returns or logs private inputs or provider exceptions', async () => {
   const emitted = [];
   const route = load('app/api/divine/route.ts', {
