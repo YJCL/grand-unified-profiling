@@ -32,6 +32,7 @@ button,.btn{font:inherit;font-size:16px;border:0;border-radius:10px;padding:12px
 .why{display:block;text-decoration:none;color:#1c2a68;background:#fff;border:2px solid #1c2a68;border-radius:12px;padding:13px 38px 13px 16px;margin:0 0 14px;position:relative}
 .why b{display:block;font-size:16px;line-height:1.5;word-break:auto-phrase;text-wrap:balance}.why small{display:block;font-size:12px;line-height:1.6;color:#5a607a;margin-top:3px;word-break:auto-phrase}
 .why::after{content:"";position:absolute;right:17px;top:50%;width:9px;height:9px;border-top:2px solid #1c2a68;border-right:2px solid #1c2a68;transform:translateY(-50%) rotate(45deg)}
+.why.ai{border-color:#933a54;color:#933a54;margin:16px 0 0}.why.ai::after{border-color:#933a54}
 nav.tabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 12px;padding-bottom:4px}nav.tabs a{flex:0 0 auto;text-decoration:none;color:#1c2a68;background:#fff;border:1px solid #c9cde0;border-radius:99px;padding:6px 12px;font-size:14px}
 section{margin:28px 0}section>h2{font-family:'Zen Maru Gothic';font-size:22px;color:#1c2a68;margin:0 0 4px}section>.how{font-size:13px;color:#5a607a;margin:0 0 12px}
 ol.rank{list-style:none;margin:0;padding:0}ol.rank li{display:flex;gap:12px;background:#fff;border-radius:12px;padding:12px 14px;margin-bottom:8px;border-left:6px solid #c9cde0}
@@ -75,7 +76,8 @@ footer{text-align:center;font-size:12px;color:#6a7090;padding:24px 0 40px}footer
 <button class="add" id="add">この人の順位を並べる</button>
 <div id="gout" hidden><ol class="grp" id="grp"></ol><div class="ends"><span>1位</span><span>4536位</span></div><p class="gt" id="gt" aria-live="polite"></p>
 <div class="quick"><a class="qx" id="gx" target="_blank" rel="noopener">Xでポスト</a><a id="gl" target="_blank" rel="noopener">LINEで送る</a></div>
-<p class="note" style="margin:0;text-align:center;font-size:12px">ポストに入るのは順位だけです。生年月日は入りません</p></div></div>
+<p class="note" style="margin:0;text-align:center;font-size:12px">ポストに入るのは順位だけです。生年月日は入りません</p></div>
+<a class="why ai" id="ai" href="https://orba.life/aisho2027.html?utm_source=ranking&amp;utm_medium=site"><b>2人の相性は、<span style="display:inline-block">1万組中の何位？</span></b><small>順位と、16種類の「2人の型」が分かります。無料・登録不要</small></a></div>
 <a class="why" id="why" href="https://coconala.com/services/4530474" target="_blank" rel="noopener"><b><span id="whyr"></span>の理由と、2027年の動き方を読む</b><small>PDF6ページ・3,000円。仕事・恋愛・お金から1つを深掘り（ココナラのページが開きます）</small></a>
 <div class="zb" id="zb"></div>
 <button class="imgbtn" id="mk">順位と「ズバッと一言」を画像にする</button>
@@ -95,7 +97,7 @@ footer{text-align:center;font-size:12px;color:#6a7090;padding:24px 0 40px}footer
 <p>「ズバッと一言」は、四柱推命の生まれた日の干支（日干・日支）、12星座、九星から選んでいます。生まれた時刻は使わず、日は0時で切り替えています。</p>
 <p>4つのランキングは、どれも計算で決めています。12星座は天文計算（astronomy-engine）による2027年の木星・土星の位置、干支は2027年の干支「丁未」との関係、九星は2027年の年盤、数秘はパーソナルイヤーです。</p>
 <p>総合順位は、4つの順位をそれぞれ同じ重さにならして足したものです。1930〜2026年の実際の生年月日に現れる組み合わせ（4536通り）の中で並べています。同じ点の組み合わせは同じ順位です。「100通りに縮めると」の位置は、総合順位を4536で割って100を掛け、端数を切り上げています。人数の割合ではありません。</p>
-<p>何人かを並べたときの一言は、それぞれの総合順位が上から4分の1ごとのどこに入るかで決めています。相性を占うものではありません。</p>
+<p>何人かを並べたときの一言は、それぞれの総合順位が上から4分の1ごとのどこに入るかで決めています。相性を占うものではありません。2人の相性は<a href="https://orba.life/aisho2027.html">相性ランキング</a>で見られます。</p>
 <p>星座の境目は年によって1日前後します。干支は1月1日、九星は立春で切り替えています。下位の年も「悪い年」ではなく、力を蓄える・土台を固める時期という意味です。未来を言い当てるものではなく、予定の置き方を考えるための目安としてお使いください。</p>
 <p><a href="https://orba.life/koyomi2027-trial.html">毎日の流れと開運日まで分かる「2027年 運勢暦メーカー 無料版」はこちら</a></p>
 </section>
@@ -171,6 +173,6 @@ T('#わたしの2027年　無料 orba.life/ranking2027.html',1290,34,'#1c2a68');
 $('mk').onclick=async function(){$('mk').disabled=true;const cv=await draw();const b=await new Promise(function(r){cv.toBlob(r,'image/png')});const url=window.URL.createObjectURL(b);$('simgi').src=url;$('simgd').href=url;$('simg').hidden=false;$('mk').hidden=true;$('mk').disabled=false;
 const f=new File([b],'my2027.png',{type:'image/png'});const ok=navigator.canShare&&navigator.canShare({files:[f]});$('simgs').hidden=!ok;$('simgs').onclick=function(){navigator.share({files:[f],text:body('image')}).catch(function(){});track('share_click',{method:'image',placement:'result'})}};
 $('simgd').onclick=function(){track('result_save',{method:'image',placement:'result'})};
-$('cta').onclick=function(){track('article_cta_click',{placement:'result'})};$('why').onclick=function(){track('article_cta_click',{placement:'coconala'})};
+$('cta').onclick=function(){track('article_cta_click',{placement:'result'})};$('why').onclick=function(){track('article_cta_click',{placement:'coconala'})};$('ai').onclick=function(){track('article_cta_click',{placement:'pair'})};
 </script>
 </body></html>
