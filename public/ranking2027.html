@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://orba.life/ranking2027.html">
 <meta property="og:title" content="2027年 運勢ランキング｜あなたは4536通り中何位？">
 <meta property="og:type" content="website"><meta property="og:url" content="https://orba.life/ranking2027.html">
-<meta property="og:image" content="https://orba.life/ranking2027-og.png">
+<meta property="og:image" content="https://orba.life/ranking2027-card.png">
 <meta property="og:description" content="12星座・干支・九星・数秘の4つを合わせた、2027年の総合順位。生年月日を入れるだけ、登録不要。">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@500;700&display=swap">
@@ -40,6 +40,16 @@ ol.rank li.t1{border-color:#e8a72a}ol.rank li.t2{border-color:#2ea56f}ol.rank li
 .bd{min-width:0}.bd h3{margin:0;font-size:17px}.bd p{margin:2px 0;font-size:14px}.bd .sub{color:#6a7090;font-size:12px}.bd .lucky{color:#8a6400;font-size:13px}
 .tag{font-size:11px;font-weight:400;background:#f1f3fa;border-radius:99px;padding:1px 8px;vertical-align:2px}
 .note{font-size:13px;color:#5a607a}.note h2{font-size:18px;color:#1c2a68}
+.dots{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;max-width:340px;margin:12px auto 8px}.dots i{aspect-ratio:1;border-radius:50%;background:#e6d28f}
+.dots i.on{background:#1c2a68;box-shadow:0 0 0 3px #fff7d9,0 0 0 5px #1c2a68;animation:pop .5s .35s both}@keyframes pop{0%{transform:scale(.2)}70%{transform:scale(1.5)}100%{transform:scale(1)}}@media(prefers-reduced-motion:reduce){.dots i.on{animation:none}}
+.pos{font-size:15px}.pos b{font-size:20px;color:#1c2a68}.pos .tag{display:table;margin:6px auto 0;padding:2px 12px;font-size:13px;background:#fff;border:1px solid #e6d28f;color:#5c4300}
+.mate{background:#f1f3fa;border-radius:12px;padding:16px;margin:0 0 14px}.mate h3{font-family:'Zen Maru Gothic';font-size:19px;line-height:1.4;margin:0;color:#1c2a68}.mate .note{margin:2px 0 10px;word-break:auto-phrase}.mate .sel+.sel{margin-top:8px}.mate .sel select{padding:8px 4px}#y,#y2{flex-grow:1.35}.mate .quick a{padding:13px 10px}
+.add{background:#1c2a68;color:#fff;width:100%;margin-top:10px;font-weight:700}.add:disabled{background:#c9cde0;color:#5a607a;cursor:default}
+.grp{list-style:none;margin:14px 0 0;padding:0}.grp li{background:#fff;border-radius:10px;padding:10px 12px;margin-bottom:6px;border:2px solid transparent}.grp li.me{border-color:#1c2a68}
+.grp .ln{display:flex;align-items:center;gap:4px}.grp .nm,.grp .rr{white-space:nowrap}.grp .nm{font-weight:700;font-size:15px;line-height:1.45;margin-right:auto}.grp .nm small{display:block;font-weight:400;font-size:12px;color:#5a607a}.grp .rr{font-family:'Zen Maru Gothic';font-weight:700;font-size:23px;line-height:1.3;color:#1c2a68}.grp .me .rr{margin-right:36px}
+.grp .del{flex:0 0 auto;width:40px;height:40px;margin:-4px -8px -4px 0;padding:0;font-size:20px;line-height:1;background:none;color:#5a607a}
+.grp .tk{position:relative;height:4px;border-radius:9px;background:#e3e6f0;margin:10px 7px 6px}.grp .tk i{position:absolute;top:50%;width:14px;height:14px;border-radius:50%;background:#e8a72a;transform:translate(-50%,-50%)}.grp .me .tk i{background:#1c2a68}
+.ends{display:flex;justify-content:space-between;font-size:12px;color:#5a607a;margin:0 12px 10px}.gt{background:#fff7d9;border-radius:10px;padding:12px 14px;margin:0 0 10px;font-size:15px;word-break:auto-phrase}.gt small{display:block;font-size:12px;color:#5a607a;margin-top:2px}#gout[hidden]{display:none}@media(max-width:359px){.grp li{padding:10px}.grp .rr{font-size:19px}.grp .del{width:34px}.grp .me .rr{margin-right:30px}}
 footer{text-align:center;font-size:12px;color:#6a7090;padding:24px 0 40px}footer a{color:#6a7090}
 .zb{margin:14px 0}.zb .lab{font-size:13px;font-weight:700;color:#8a6400;margin:0 0 4px}
 .zb .core{background:linear-gradient(160deg,#1c2a68,#10173d);color:#fff;border-radius:14px;padding:20px 18px}.zb .core .lab{color:#e8c46a}
@@ -54,10 +64,18 @@ footer{text-align:center;font-size:12px;color:#6a7090;padding:24px 0 40px}footer
 <div class="sel"><select id="y" aria-label="生まれた年"></select><select id="m" aria-label="月"></select><select id="d" aria-label="日"></select></div>
 <button class="go" id="go">2027年の順位を見る</button>
 <div id="res" hidden>
-<div class="total"><div>4つを合わせた総合順位</div><div class="big" id="tr"></div><div class="of" id="tof"></div></div>
+<div class="total"><div>4つを合わせた総合順位</div><div class="big" id="tr"></div><div class="of" id="tof"></div>
+<div class="dots" id="dots" role="img"></div><div class="pos" id="pos"></div></div>
 <div class="quick"><a class="qx" id="tx" target="_blank" rel="noopener">Xでポストする</a><a id="tl" target="_blank" rel="noopener">LINEで送る</a></div>
 <p class="note" style="margin:0;text-align:center;font-size:12px">文は入力済みです。生年月日は入りません</p>
 <div class="four" id="four"></div>
+<div class="mate"><h3>もう1人の順位も見る</h3><p class="note">恋人、家族、友だち、推し。6人まで、順位順に並べられます</p>
+<div class="sel"><select id="w" aria-label="だれの順位か"></select></div>
+<div class="sel"><select id="y2" aria-label="その人の生まれた年"></select><select id="m2" aria-label="その人の生まれた月"></select><select id="d2" aria-label="その人の生まれた日"></select></div>
+<button class="add" id="add">この人の順位を並べる</button>
+<div id="gout" hidden><ol class="grp" id="grp"></ol><div class="ends"><span>1位</span><span>4536位</span></div><p class="gt" id="gt" aria-live="polite"></p>
+<div class="quick"><a class="qx" id="gx" target="_blank" rel="noopener">Xでポスト</a><a id="gl" target="_blank" rel="noopener">LINEで送る</a></div>
+<p class="note" style="margin:0;text-align:center;font-size:12px">ポストに入るのは順位だけです。生年月日は入りません</p></div></div>
 <a class="why" id="why" href="https://coconala.com/services/4530474" target="_blank" rel="noopener"><b><span id="whyr"></span>の理由と、2027年の動き方を読む</b><small>PDF6ページ・3,000円。仕事・恋愛・お金から1つを深掘り（ココナラのページが開きます）</small></a>
 <div class="zb" id="zb"></div>
 <button class="imgbtn" id="mk">順位と「ズバッと一言」を画像にする</button>
@@ -66,7 +84,7 @@ footer{text-align:center;font-size:12px;color:#6a7090;padding:24px 0 40px}footer
 <div class="share"><a id="sx" target="_blank" rel="noopener">Xでポスト</a><a id="sl" target="_blank" rel="noopener">LINEで送る</a><button id="sc">文をコピー</button></div>
 <a class="cta" id="cta" href="https://orba.life/koyomi2027-trial.html">あなただけの12か月の暦を、無料で作る<small>生年月日から、毎日の記号と開運日入りの暦（A4・17ページ）。登録不要</small></a>
 </div>
-<p class="note" style="margin:10px 0 0">生年月日はこの画面の中で計算するだけで、送信も保存もしません。</p>
+<p class="note" style="margin:10px 0 0">生年月日はこの画面の中で計算するだけで、送信も保存もしません。一緒に並べる人の分も同じです。</p>
 </div>
 <nav class="tabs"><a href="#zodiac">12星座</a><a href="#eto">干支</a><a href="#nine">九星</a><a href="#numer">数秘</a><a href="#how">順位の決め方</a></nav>
 <section id="zodiac"><h2>2027年 12星座ランキング</h2><p class="how">木星（追い風）と土星（積み上げ）が、その星座から数えて何番目の部屋を通るかで決めました。2027年の木星は7月26日まで獅子座、7月27日から乙女座。土星は1年を通して牡羊座です。</p><ol class="rank"><li class="t1"><div class="rk">1<small>位</small></div><div class="bd"><h3>蠍座 <span class="tag">追い風の年</span></h3><p class="sub">10/24〜11/22生まれ</p><p>7月までは仕事で評価されやすい時期、7月末からは仲間や夢の後押しがある時期。土星は「毎日の習慣を整える」ことを求めます。</p><p class="lucky">☆ 開運期（太陽が同じ元素の星座を通るころ） 2/19〜3/20・6/22〜7/22・10/24〜11/22</p></div></li><li class="t1"><div class="rk">2<small>位</small></div><div class="bd"><h3>獅子座 <span class="tag">追い風の年</span></h3><p class="sub">7/23〜8/22生まれ</p><p>7月までは12年に一度の木星が巡り、動くほどチャンスが増える時期、7月末からは収入やお金の流れが育つ時期。土星は「学んだことを形にする」ことを求めます。</p><p class="lucky">☆ 開運期（太陽が同じ元素の星座を通るころ） 3/21〜4/19・7/23〜8/22・11/23〜12/21</p></div></li><li class="t1"><div class="rk">3<small>位</small></div><div class="bd"><h3>射手座 <span class="tag">追い風の年</span></h3><p class="sub">11/23〜12/21生まれ</p><p>7月までは遠出や学び直しで世界が広がる時期、7月末からは仕事で評価されやすい時期。土星は「楽しみに責任を持つ」ことを求めます。</p><p class="lucky">☆ 開運期（太陽が同じ元素の星座を通るころ） 3/21〜4/19・7/23〜8/22・11/23〜12/21</p></div></li><li class="t2"><div class="rk">4<small>位</small></div><div class="bd"><h3>水瓶座 <span class="tag">伸びる年</span></h3><p class="sub">1/20〜2/18生まれ</p><p>7月まではパートナーや人とのご縁が深まる時期、7月末からは深いつながりや、受け継ぐものが動く時期。土星は「学びをこつこつ積む」ことを求めます。</p><p class="lucky">☆ 開運期（太陽が同じ元素の星座を通るころ） 1/20〜2/18・5/21〜6/21・9/23〜10/23</p></div></li><li class="t2"><div class="rk">5<small>位</small></div><div class="bd"><h3>双子座 <span class="tag">伸びる年</span></h3><p class="sub">5/21〜6/21生まれ</p><p>7月までは学びや発信が広がる時期、7月末からは家や暮らしの土台が整う時期。土星は「付き合う仲間を選び直す」ことを求めます。</p><p class="lucky">☆ 開運期（太陽が同じ元素の星座を通るころ） 1/20〜2/18・5/21〜6/21・9/23〜10/23</p></div></li><li class="t2"><div class="rk">6<small>位</small></div><div class="bd"><h3>蟹座 <span class="tag">伸びる年</span></h3><p class="sub">6/22〜7/22生まれ</p><p>7月までは収入やお金の流れが育つ時期、7月末からは学びや発信が広がる時期。土星は「仕事の責任を引き受ける」ことを求めます。</p><p class="lucky">☆ 開運期（太陽が同じ元素の星座を通るころ） 2/19〜3/20・6/22〜7/22・10/24〜11/22</p></div></li><li class="t3"><div class="rk">7<small>位</small></div><div class="bd"><h3>牡牛座 <span class="tag">整える年</span></h3><p class="sub">4/20〜5/20生まれ</p><p>7月までは家や暮らしの土台が整う時期、7月末からは恋愛や趣味など、楽しいことが伸びる時期。土星は「手放して身軽になる」ことを求めます。</p><p class="lucky">☆ 開運期（太陽が同じ元素の星座を通るころ） 4/20〜5/20・8/23〜9/22・12/22〜1/19</p></div></li><li class="t3"><div class="rk">8<small>位</small></div><div class="bd"><h3>天秤座 <span class="tag">整える年</span></h3><p class="sub">9/23〜10/23生まれ</p><p>7月までは仲間や夢の後押しがある時期、7月末からは休んで内側を整える時期。土星は「人との関わり方を見直す」ことを求めます。</p><p class="lucky">☆ 開運期（太陽が同じ元素の星座を通るころ） 1/20〜2/18・5/21〜6/21・9/23〜10/23</p></div></li><li class="t3"><div class="rk">9<small>位</small></div><div class="bd"><h3>魚座 <span class="tag">整える年</span></h3><p class="sub">2/19〜3/20生まれ</p><p>7月までは働き方や体調を整えるほど伸びる時期、7月末からはパートナーや人とのご縁が深まる時期。土星は「お金の使い方を見直す」ことを求めます。</p><p class="lucky">☆ 開運期（太陽が同じ元素の星座を通るころ） 2/19〜3/20・6/22〜7/22・10/24〜11/22</p></div></li><li class="t4"><div class="rk">10<small>位</small></div><div class="bd"><h3>山羊座 <span class="tag">土台を固める年</span></h3><p class="sub">12/22〜1/19生まれ</p><p>7月までは深いつながりや、受け継ぐものが動く時期、7月末からは遠出や学び直しで世界が広がる時期。土星は「家や暮らしの土台を固める」ことを求めます。</p><p class="lucky">☆ 開運期（太陽が同じ元素の星座を通るころ） 4/20〜5/20・8/23〜9/22・12/22〜1/19</p></div></li><li class="t4"><div class="rk">11<small>位</small></div><div class="bd"><h3>乙女座 <span class="tag">土台を固める年</span></h3><p class="sub">8/23〜9/22生まれ</p><p>7月までは休んで内側を整える時期、7月末からは12年に一度の木星が巡り、動くほどチャンスが増える時期。土星は「深い関係やお金を整理する」ことを求めます。</p><p class="lucky">☆ 開運期（太陽が同じ元素の星座を通るころ） 4/20〜5/20・8/23〜9/22・12/22〜1/19</p></div></li><li class="t4"><div class="rk">12<small>位</small></div><div class="bd"><h3>牡羊座 <span class="tag">土台を固める年</span></h3><p class="sub">3/21〜4/19生まれ</p><p>7月までは恋愛や趣味など、楽しいことが伸びる時期、7月末からは働き方や体調を整えるほど伸びる時期。土星は「自分を鍛え直す」ことを求めます。</p><p class="lucky">☆ 開運期（太陽が同じ元素の星座を通るころ） 3/21〜4/19・7/23〜8/22・11/23〜12/21</p></div></li></ol></section>
@@ -76,7 +94,8 @@ footer{text-align:center;font-size:12px;color:#6a7090;padding:24px 0 40px}footer
 <section id="how" class="note"><h2>順位の決め方</h2>
 <p>「ズバッと一言」は、四柱推命の生まれた日の干支（日干・日支）、12星座、九星から選んでいます。生まれた時刻は使わず、日は0時で切り替えています。</p>
 <p>4つのランキングは、どれも計算で決めています。12星座は天文計算（astronomy-engine）による2027年の木星・土星の位置、干支は2027年の干支「丁未」との関係、九星は2027年の年盤、数秘はパーソナルイヤーです。</p>
-<p>総合順位は、4つの順位をそれぞれ同じ重さにならして足したものです。1930〜2026年の実際の生年月日に現れる組み合わせ（4536通り）の中で並べています。同じ点の組み合わせは同じ順位です。</p>
+<p>総合順位は、4つの順位をそれぞれ同じ重さにならして足したものです。1930〜2026年の実際の生年月日に現れる組み合わせ（4536通り）の中で並べています。同じ点の組み合わせは同じ順位です。「100通りに縮めると」の位置は、総合順位を4536で割って100を掛け、端数を切り上げています。人数の割合ではありません。</p>
+<p>何人かを並べたときの一言は、それぞれの総合順位が上から4分の1ごとのどこに入るかで決めています。相性を占うものではありません。</p>
 <p>星座の境目は年によって1日前後します。干支は1月1日、九星は立春で切り替えています。下位の年も「悪い年」ではなく、力を蓄える・土台を固める時期という意味です。未来を言い当てるものではなく、予定の置き方を考えるための目安としてお使いください。</p>
 <p><a href="https://orba.life/koyomi2027-trial.html">毎日の流れと開運日まで分かる「2027年 運勢暦メーカー 無料版」はこちら</a></p>
 </section>
@@ -89,18 +108,36 @@ const PATH='/ranking2027';
 function track(n,p){if(!/^https?:$/.test(location.protocol))return;try{fetch('/api/track',{method:'POST',headers:{'Content-Type':'application/json'},keepalive:true,body:JSON.stringify({name:n,props:Object.assign({pagePath:PATH},p||{})})}).catch(function(){})}catch(e){}}
 const $=function(i){return document.getElementById(i)};
 const q=new URLSearchParams(location.search),sh={x:1,line:1,image:1}[q.get('s')]?q.get('s'):'',us=q.get('utm_source')||sh,um=q.get('utm_medium')||(sh?'social':'');const vp={};if(us)vp.utmSource=us;if(um)vp.utmMedium=um;track('diagnosis_view',vp);
-for(let y=2026;y>=1930;y--)$('y').add(new Option(y+'年',y));$('y').value=1990;for(let m=1;m<=12;m++)$('m').add(new Option(m+'月',m));
-function days(){const v=+$('d').value||1,n=new Date(+$('y').value,+$('m').value,0).getDate();$('d').innerHTML='';for(let d=1;d<=n;d++)$('d').add(new Option(d+'日',d));$('d').value=Math.min(v,n)}
-$('y').onchange=days;$('m').onchange=days;days();
+['','2'].forEach(function(k){const Y=$('y'+k),M=$('m'+k),E=$('d'+k);for(let y=2026;y>=1930;y--)Y.add(new Option(y+'年',y));Y.value=1990;for(let m=1;m<=12;m++)M.add(new Option(m+'月',m));
+const days=function(){const v=+E.value||1,n=new Date(+Y.value,+M.value,0).getDate();E.innerHTML='';for(let d=1;d<=n;d++)E.add(new Option(d+'日',d));E.value=Math.min(v,n)};Y.onchange=days;M.onchange=days;days()});
 const sum=function(n){return String(n).split('').reduce(function(a,b){return a+ +b},0)};const red=function(n){while(n>9)n=sum(n);return n};
 function sign(m,d){const v=m*100+d;for(let s=0;s<12;s++){const a=D.SS[s][0]*100+D.SS[s][1],b=D.SS[(s+1)%12][0]*100+D.SS[(s+1)%12][1];if(a<b?(v>=a&&v<b):(v>=a||v<b))return s}return 0}
 function star(y,m,d){const sy=(m<2||(m===2&&d<4))?y-1:y;const r=(11-(sy%9))%9;return r===0?9:r}
 const rk=function(a,k){return a.find(function(x){return x[0]===k})[1]};
 let z=[];let txt='';let c=0;const ru=function(){return 'https://orba.life/ranking2027/'+c+'-'+z[0]};const u=function(s){return ru()+'?s='+s};let body=function(){return ''};
-$('go').onclick=function(){const y=+$('y').value,m=+$('m').value,d=+$('d').value;
-const t=[sign(m,d),(((y-4)%12)+12)%12,star(y,m,d),red(sum(m)+sum(d)+11)];
+const kinds=function(y,m,d){return [sign(m,d),(((y-4)%12)+12)%12,star(y,m,d),red(sum(m)+sum(d)+11)]};
+const TIER=['追い風の年','伸びる年','整える年','土台を固める年'],MAX=6;
+const at=function(c){return Math.ceil(c/D.N*100)},tier=function(c){return Math.min(3,Math.floor((c-1)/D.N*4))};
+const PAIR={'00':'2人とも追い風の年。やりたいことは、早めに一緒に。','11':'2人とも伸びる年。新しいことを1つ、一緒に始めるのに向いています。','22':'2人とも整える年。予定を詰めすぎず、暮らしや約束ごとを見直すと楽になります。','33':'2人とも土台を固める年。続けられることを1つ決めておくと、あとで効いてきます。',
+'01':'先に動くのは{H}、広げるのは{L}。勢いのそろう年です。','02':'{H}が動いて、{L}が整える。役割を分けると進みやすい年です。','03':'動くのは{H}、支えるのは{L}。役割がいちばんはっきりする2人です。','12':'{H}が広げて、{L}がまとめる。予定を立てるのは{L}に任せるのもよさそうです。','13':'{H}が外へ伸びて、{L}が足場を守る。離れて動いても、戻る場所がある年です。','23':'2人とも、じっくり進む年。先に休みの予定を入れておくと、いいペースになります。'};
+['もう1人','恋人','パートナー','父','母','きょうだい','子ども','祖父','祖母','友だち','推し'].forEach(function(n){$('w').add(new Option(n,n))});
+let mates=[],gtext='';
+const group=function(){const a=[{n:'あなた',c:c,me:1}].concat(mates).sort(function(p,q){return p.c-q.c||(q.me||0)-(p.me||0)});
+$('gout').hidden=!mates.length;$('add').disabled=a.length>=MAX;$('add').textContent=a.length>=MAX?MAX+'人まで並べました':mates.length?'もう1人並べる':'この人の順位を並べる';if(!mates.length)return;
+$('grp').innerHTML=a.map(function(p){return '<li'+(p.me?' class="me"':'')+'><div class="ln"><span class="nm">'+p.n+'<small>'+TIER[tier(p.c)]+'</small></span><span class="rr">'+p.c+'位</span>'+(p.me?'':'<button class="del" data-n="'+p.n+'" aria-label="'+p.n+'を外す">×</button>')+'</div><div class="tk"><i style="left:'+(p.c/D.N*100).toFixed(1)+'%"></i></div></li>'}).join('');
+const H=a[0],L=a[a.length-1];
+$('gt').innerHTML=(a.length===2?PAIR[''+tier(H.c)+tier(L.c)].replace(/\{H\}/g,H.n).replace(/\{L\}/g,L.n):a.length+'人の中で、いちばん追い風が強いのは'+H.n+'。じっくり土台を作るのは'+L.n+'です。')+'<small>相性ではなく、2027年の動き方の違いです</small>';
+const w=function(p){return p.me?'わたし':p.n};
+gtext=(a.length===2?'2027年の運勢、わたしは'+c+'位、'+mates[0].n+'は'+mates[0].c+'位でした！':'2027年の運勢を'+a.length+'人で比べました！\n'+a.map(function(p){return w(p)+' '+p.c+'位'}).join('\n'))+'\n#わたしの2027年';
+$('gx').href='https://x.com/intent/post?text='+encodeURIComponent(gtext+'\n'+u('x'));$('gl').href='https://line.me/R/share?text='+encodeURIComponent(gtext+'\n'+u('line'))};
+$('add').onclick=function(){const b=$('w').value;let n=b,i=2;while(mates.some(function(p){return p.n===n}))n=b+(i++);
+mates.push({n:n,c:D.c[kinds(+$('y2').value,+$('m2').value,+$('d2').value).join(',')]});group();$('gout').scrollIntoView({behavior:'smooth',block:'nearest'});track('diagnosis_answer',{placement:'pair'})};
+$('grp').onclick=function(e){const n=e.target.getAttribute('data-n');if(!n)return;mates=mates.filter(function(p){return p.n!==n});group()};
+$('gx').onclick=function(){track('share_click',{method:'x',placement:'pair'})};$('gl').onclick=function(){track('share_click',{method:'line',placement:'pair'})};
+$('go').onclick=function(){const y=+$('y').value,m=+$('m').value,d=+$('d').value,t=kinds(y,m,d);
 const r=[rk(D.z,t[0]),rk(D.e,t[1]),rk(D.n,t[2]),rk(D.p,t[3])];c=D.c[t.join(',')];
 $('tr').textContent=$('whyr').textContent=c+'位';$('tof').textContent=D.N+'通りの組み合わせの中で';
+const p=at(c);$('dots').innerHTML=Array.from({length:100},function(_,i){return i+1===p?'<i class="on"></i>':'<i></i>'}).join('');$('dots').setAttribute('aria-label','100個の点のうち、上から'+p+'番目');$('pos').innerHTML='100通りに縮めると、上から<b>'+p+'番目</b><span class="tag">'+TIER[tier(c)]+'</span>';
 $('four').innerHTML=['<div>12星座（'+D.SG[t[0]]+'）<b>'+r[0]+'位 / 12</b></div>','<div>干支（'+D.BR[t[1]]+'）<b>'+r[1]+'位 / 12</b></div>','<div>九星（'+D.ST[t[2]]+'）<b>'+r[2]+'位 / 9</b></div>','<div>数秘（イヤー'+t[3]+'）<b>'+r[3]+'位 / 9</b></div>'].join('');
 const p60=(((Math.floor(Date.UTC(y,m-1,d)/864e5)+17)%60)+60)%60;z=[p60%10,p60%12,t[0],t[2]-1];
 const it=function(l,a){return '<div class="it"><p class="lab">'+l+'</p><h4>'+a[0]+'</h4><p>'+a[1]+'</p></div>'};
@@ -109,7 +146,7 @@ $('simg').hidden=true;$('mk').hidden=false;
 txt='2027年の運勢、'+D.N+'通り中'+c+'位でした！\n#わたしの2027年';body=function(s){return txt+'\n'+u(s)};
 $('sx').href='https://x.com/intent/post?text='+encodeURIComponent(body('x'));
 $('sl').href='https://line.me/R/share?text='+encodeURIComponent(body('line'));$('tx').href=$('sx').href;$('tl').href=$('sl').href;
-$('res').hidden=false;$('res').scrollIntoView({behavior:'smooth',block:'start'});track('diagnosis_complete')};
+group();$('res').hidden=false;$('res').scrollIntoView({behavior:'smooth',block:'start'});track('diagnosis_complete')};
 $('tx').onclick=$('sx').onclick=function(){track('share_click',{method:'x',placement:'result'})};$('tl').onclick=$('sl').onclick=function(){track('share_click',{method:'line',placement:'result'})};
 $('sc').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText(txt+'\n'+ru()).then(function(){$('sc').textContent='コピーしました'});track('share_click',{method:'copy',placement:'result'})};
 

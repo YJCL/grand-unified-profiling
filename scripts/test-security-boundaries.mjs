@@ -271,6 +271,12 @@ test('analytics counts clicks to the paid reading by a fixed word and never keep
   assert.deepEqual(JSON.parse(JSON.stringify(minimizeAnalyticsProps({ placement: 'fictional-place' }))), {});
 });
 
+test('analytics counts side-by-side rankings without who was added, how many, or their ranks', () => {
+  const { minimizeAnalyticsProps } = load('lib/analytics-privacy.ts', {});
+  const result = minimizeAnalyticsProps({ pagePath: '/ranking2027', placement: 'pair', who: '恋人', rank: 2155, birthDate: '1998-11-03' });
+  assert.deepEqual(JSON.parse(JSON.stringify(result)), { pagePath: '/ranking2027', placement: 'pair' });
+});
+
 test('profile calculation failure never returns or logs private inputs or provider exceptions', async () => {
   const emitted = [];
   const route = load('app/api/divine/route.ts', {
