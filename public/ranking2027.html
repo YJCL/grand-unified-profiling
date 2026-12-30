@@ -52,7 +52,7 @@ ol.rank li.you{background:#ffd34d;border-color:transparent;border-radius:14px;ma
 </style></head><body>
 <main>
 <section class="band" id="in"><div class="c"><div class="o">Orba</div>
-<h1>2027年、<br>あなたは<b id="nan"><span>何</span><span>位</span><span>？</span></b></h1>
+<h1>2027年、<br>あなたは<b id="nan"><span>何</span><span>位</span><span>？</span></b></h1><script>(function(){var n=document.getElementById('nan'),q=n.innerHTML,k=0;if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;(function r(){if(window.STOP||++k>11){n.innerHTML=q;return}n.innerHTML=(1+Math.floor(Math.random()*4536))+'<i>位</i>';setTimeout(r,45+k*k*1.2)})()})()</script>
 <p class="d">12星座・干支・九星・数秘を合わせた、<br>4536通りの運勢ランキング</p>
 <div class="f"><div class="sel"><select id="y" aria-label="生まれた年"></select><select id="m" aria-label="月"></select><select id="d" aria-label="日"></select></div>
 <button class="go" id="go">順位を見る</button><p class="s">生年月日は送信も保存もしません</p></div></div></section>
@@ -139,10 +139,7 @@ document.querySelector('.tabs').onclick=function(e){if(e.target.hash){e.preventD
 // 順位は最下位から駆け上がって止まる。動きを減らす設定の人には、はじめから答えを出す
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;if(!calm)document.documentElement.classList.add('mo');let raf=0,end=0;
 const fit=function(n){const b=$('n'),W=$('tof').clientWidth;let px=innerWidth>=820?260:150;$('tr').textContent=n;b.style.display='inline-block';for(b.style.fontSize=px+'px';b.offsetWidth>W&&px>60;)b.style.fontSize=(px-=2)+'px';b.style.display='';return px};
-// 最初の画面の「何位？」が、ときどき順位の数字に回る。6回で止まり、答えを出したら回さない
-const nan=$('nan'),q0=nan.innerHTML;let turn=0,stop=calm;const spin=function(){if(stop||turn>5)return;if(document.hidden||scrollY>200)return void setTimeout(spin,1500);turn++;let k=0;
-const iv=setInterval(function(){if(stop||++k>10){clearInterval(iv);nan.innerHTML=q0;setTimeout(spin,2600);return}nan.innerHTML=(1+Math.floor(Math.random()*D.N))+'<i>位</i>'},75)};setTimeout(spin,1900);
-const run=function(n){stop=true;cancelAnimationFrame(raf);clearTimeout(end);const px=Math.min(fit(D.N),fit(n));$('n').style.fontSize=px+'px';$('r').classList.remove('done','run');if(calm)return;
+const run=function(n){window.STOP=1;cancelAnimationFrame(raf);clearTimeout(end);const px=Math.min(fit(D.N),fit(n));$('n').style.fontSize=px+'px';$('r').classList.remove('done','run');if(calm)return;
 const fin=function(){cancelAnimationFrame(raf);clearTimeout(end);$('tr').textContent=n;$('r').classList.remove('run');$('r').classList.add('done')};$('r').classList.add('run');$('tr').textContent=D.N;const t0=performance.now()+300;
 const go=function(t){const k=Math.max(0,Math.min(1,(t-t0)/1200));$('tr').textContent=Math.round(n+(D.N-n)*Math.pow(1-k,4));if(k<1)raf=requestAnimationFrame(go);else fin()};raf=requestAnimationFrame(go);end=setTimeout(fin,2200)};
 const io=!calm&&window.IntersectionObserver?new IntersectionObserver(function(a){a.forEach(function(e){if(e.isIntersecting){e.target.classList.add('see');io.unobserve(e.target)}})},{threshold:.15}):null;
