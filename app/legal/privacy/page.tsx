@@ -7,7 +7,7 @@ export default function PrivacyPage() {
     <main className="min-h-screen bg-mesh text-white">
       <div className="max-w-2xl mx-auto px-6 py-14">
         <h1 className="text-2xl mb-2">プライバシーポリシー</h1>
-        <p className="text-xs text-white/55 mb-10">最終更新日：2026年12月19日</p>
+        <p className="text-xs text-white/55 mb-10">最終更新日：2026年12月31日</p>
 
         <div className="space-y-8 text-sm leading-relaxed text-white/75 font-serif-jp">
           <section>
@@ -19,6 +19,7 @@ export default function PrivacyPage() {
               <li>相談内容：チャットでの会話、悩みとして入力されたテキスト</li>
               <li>利用記録：鑑定結果、利用日時等のログ</li>
               <li>利用状況：ページの表示、診断・暦づくりの完了、ボタンの利用などの回数（登録なしで使えるページを含みます）。生年月日などの入力内容や、診断・暦の結果は含みません</li>
+              <li>人数を数えるための番号：一部のページでは、来た人のだいたいの人数を知るため、ブラウザごとにランダムな番号を1つ作って端末の中に保存し、上の利用状況と一緒に記録します。運勢ランキングと相性ランキングでは、この番号を名前・生年月日・アカウントと結び付けません。番号は、ブラウザに保存されたサイトのデータを消すと無くなります</li>
             </ul>
           </section>
 
